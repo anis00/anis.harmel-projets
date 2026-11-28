@@ -214,17 +214,18 @@
         }
 
         .resp-list li {
-            display: flex;
-            gap: 12px;
-            align-items: flex-start;
+            position: relative;
+            padding-left: 2.2rem;
         }
 
         .resp-list li i {
+            position: absolute;
+            left: 0;
+            top: 3px;
             color: #1f79b0;
             font-size: 1.1rem;
-            min-width: 1.5rem;
+            width: 1.5rem;
             text-align: center;
-            margin-top: 3px;
         }
 
         .tech-badge {
@@ -408,12 +409,188 @@
             display: none !important;
         }
 
+        /* sommaire */
+        .section-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: -1rem 0 2.5rem;
+        }
+        .section-nav a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            background: white;
+            border: 1px solid #cbd5e1;
+            color: #1e3a5f;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.55rem 1.2rem;
+            border-radius: 40px;
+            transition: all 0.2s;
+        }
+        .section-nav a:hover { background: #1e3a5f; color: white; border-color: #1e3a5f; }
+        .section-nav .count {
+            background: #e3eef8;
+            color: #124263;
+            border-radius: 20px;
+            padding: 0 0.55rem;
+            font-size: 0.85rem;
+        }
+        .section-nav a:hover .count { background: rgba(255,255,255,0.2); color: white; }
+
+        /* titres de groupe */
+        .group-head {
+            margin: 3.5rem 0 1.6rem;
+            scroll-margin-top: 1.5rem;
+        }
+        #projets-pro { margin-top: 0; }
+        .group-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0a2942;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .group-title i { color: #2a7faa; font-size: 1.6rem; }
+        .group-sub {
+            color: #3f627c;
+            font-size: 1.05rem;
+            margin-top: 0.4rem;
+            max-width: 900px;
+        }
+
+        /* liens projet */
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin: 1.2rem 0 0.6rem;
+        }
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.1rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            text-decoration: none;
+            border: 1px solid #1e3a5f;
+            color: #1e3a5f;
+            background: white;
+            transition: all 0.2s;
+        }
+        .link-btn.primary { background: #1e3a5f; color: white; }
+        .link-btn:hover { background: #2a7faa; border-color: #2a7faa; color: white; }
+
+        /* mini-projets */
+        .mini-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 2rem;
+        }
+        .mini-card {
+            background: white;
+            border-radius: 1.6rem;
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0,35,60,0.1);
+            border: 1px solid rgba(0,90,140,0.1);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s;
+        }
+        .mini-card:hover { transform: translateY(-4px); }
+        .mini-thumb {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            object-fit: cover;
+            display: block;
+            background: #eef5fb;
+            border-bottom: 1px solid #d0e2f0;
+            cursor: pointer;
+        }
+        .mini-body {
+            padding: 1.4rem 1.6rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .mini-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #0b3f5c;
+            line-height: 1.3;
+        }
+        .mini-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.2rem;
+            margin: 0.6rem 0 0.9rem;
+            font-size: 0.9rem;
+            color: #3f627c;
+        }
+        .mini-meta i { color: #1479b3; margin-right: 5px; }
+        .mini-need {
+            background: #f1f7fd;
+            border: 1px solid #cde3f0;
+            border-radius: 1rem;
+            padding: 0.8rem 1rem;
+            font-size: 0.95rem;
+            margin-bottom: 0.9rem;
+        }
+        .mini-card .resp-list { gap: 0.55rem; font-size: 0.95rem; }
+        .mini-card .resp-list li i { font-size: 0.95rem; }
+        .mini-card .tech-badge { margin: 1rem 0 0.4rem; }
+        .mini-card .tech-item { font-size: 0.82rem; padding: 0.3rem 0.9rem; }
+        .mini-card .project-links { margin-top: auto; padding-top: 0.9rem; }
+        .badge-delivered {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #fff6e0;
+            color: #8a5a00;
+            border-radius: 30px;
+            padding: 0.15rem 0.8rem;
+            font-weight: 600;
+        }
+
+        /* nombre impair de cartes : la dernière occupe toute la largeur */
+        .mini-card:last-child:nth-child(odd) {
+            grid-column: 1 / -1;
+            flex-direction: row;
+        }
+        .mini-card:last-child:nth-child(odd) .mini-thumb {
+            width: 50%;
+            aspect-ratio: auto;
+            min-height: 100%;
+            object-fit: contain;
+            border-bottom: none;
+            border-right: 1px solid #d0e2f0;
+        }
+
+        @media (max-width: 900px) {
+            .mini-grid { grid-template-columns: 1fr; }
+            .mini-card:last-child:nth-child(odd) { flex-direction: column; }
+            .mini-card:last-child:nth-child(odd) .mini-thumb {
+                width: 100%;
+                aspect-ratio: 16 / 9;
+                min-height: 0;
+                border-right: none;
+                border-bottom: 1px solid #d0e2f0;
+            }
+        }
+
         @media (max-width: 700px) {
             .container { padding: 1rem; }
             .name-title h1 { font-size: 2rem; }
             .contact-bar { flex-direction: column; }
             .project-header { flex-direction: column; }
             .project-meta { align-self: flex-start; }
+            .group-title { font-size: 1.6rem; }
+            .project-title { font-size: 1.5rem; }
+            .project-content { padding: 1.5rem 1.3rem 1rem; }
         }
     </style>
 </head>
@@ -450,19 +627,33 @@
     <!-- INTRO FR -->
     <div class="intro-text lang-fr">
         <i class="fas fa-map" style="margin-right:12px;color:#1b6a9e;"></i> 
-        Ce portfolio présente les projets clés de Systèmes d'Information Géographique (SIG) que j'ai dirigés et auxquels j'ai contribué, en utilisant principalement QGIS et les technologies géospatiales open-source associées. Avec plus de 17 ans d'expérience dans le domaine, dont une période significative en tant que Chef de Service SIG à l'Office National de l'Assainissement (ONAS), mon travail s'est concentré sur le développement d'infrastructures de données spatiales robustes, la mise en œuvre de solutions cartographiques innovantes et la prise de décision basée sur les données dans le secteur de l'eau et de l'assainissement. Ces projets mettent en évidence mon expertise en gestion de données spatiales, en analyse avancée, en développement de Web SIG et en flux de travail de collecte de données mobiles. Il inclut également des missions freelance récentes en aménagement et lotissement, combinant analyse de terrain, conception de voirie et dimensionnement hydraulique, ainsi que la cartographie des réseaux de deux communes de Caroline du Nord (États-Unis).
+        Ce portfolio présente les projets clés de Systèmes d'Information Géographique (SIG) que j'ai dirigés et auxquels j'ai contribué, en utilisant principalement QGIS et les technologies géospatiales open-source associées. Avec plus de 17 ans d'expérience dans le domaine, dont une période significative en tant que Chef de Service SIG à l'Office National de l'Assainissement (ONAS), mon travail s'est concentré sur le développement d'infrastructures de données spatiales robustes, la mise en œuvre de solutions cartographiques innovantes et la prise de décision basée sur les données dans le secteur de l'eau et de l'assainissement. Ces projets mettent en évidence mon expertise en gestion de données spatiales, en analyse avancée, en développement de Web SIG et en flux de travail de collecte de données mobiles. Il inclut également des missions freelance récentes en aménagement et lotissement, combinant analyse de terrain, conception de voirie et dimensionnement hydraulique, ainsi que la cartographie des réseaux de deux communes de Caroline du Nord (États-Unis). Il est complété par des mini-projets professionnels (prototypes web SIG fonctionnels réalisés pour des propositions à des clients) et par trois projets personnels qui montrent ma pratique du développement géospatial, du calcul scientifique au site web complet.
     </div>
     <!-- INTRO EN -->
     <div class="intro-text lang-en lang-hidden">
         <i class="fas fa-map" style="margin-right:12px;color:#1b6a9e;"></i> 
-        This portfolio showcases key Geographic Information System (GIS) projects I have led and contributed to, primarily utilizing QGIS and related open-source geospatial technologies. With over 17 years of experience in the field, including a significant tenure as Head of GIS at the National Office for Sanitation (ONAS), my work has focused on developing robust spatial data infrastructures, implementing innovative mapping solutions, and driving data-driven decision-making in the water and sanitation sector. These projects highlight my expertise in spatial data management, advanced analysis, web GIS development, and mobile data collection workflows. It also includes recent freelance work in land development and subdivision planning, combining terrain analysis, road layout and hydraulic design, as well as utility mapping for two towns in North Carolina (USA).
+        This portfolio showcases key Geographic Information System (GIS) projects I have led and contributed to, primarily utilizing QGIS and related open-source geospatial technologies. With over 17 years of experience in the field, including a significant tenure as Head of GIS at the National Office for Sanitation (ONAS), my work has focused on developing robust spatial data infrastructures, implementing innovative mapping solutions, and driving data-driven decision-making in the water and sanitation sector. These projects highlight my expertise in spatial data management, advanced analysis, web GIS development, and mobile data collection workflows. It also includes recent freelance work in land development and subdivision planning, combining terrain analysis, road layout and hydraulic design, as well as utility mapping for two towns in North Carolina (USA). It is complemented by professional mini-projects (working web GIS prototypes built for client proposals) and three personal projects that show my geospatial development practice, from scientific computation to a complete website.
+    </div>
+
+    <!-- SOMMAIRE / CONTENTS -->
+    <nav class="section-nav" aria-label="Sommaire">
+        <a href="#projets-pro"><i class="fas fa-briefcase"></i> <span class="lang-fr">Projets professionnels</span><span class="lang-en lang-hidden">Professional projects</span> <span class="count">5</span></a>
+        <a href="#mini-projets"><i class="fas fa-laptop-code"></i> <span class="lang-fr">Mini-projets professionnels</span><span class="lang-en lang-hidden">Professional mini-projects</span> <span class="count">5</span></a>
+        <a href="#projets-perso"><i class="fas fa-lightbulb"></i> <span class="lang-fr">Projets personnels</span><span class="lang-en lang-hidden">Personal projects</span> <span class="count">3</span></a>
+    </nav>
+
+    <!-- ===================== PROJETS PROFESSIONNELS ===================== -->
+    <div class="group-head" id="projets-pro">
+        <h2 class="group-title"><i class="fas fa-briefcase"></i> <span class="lang-fr">Projets professionnels</span><span class="lang-en lang-hidden">Professional projects</span></h2>
+        <p class="group-sub lang-fr">Missions freelance livrées et projets menés à l'ONAS, du plus récent au plus ancien.</p>
+        <p class="group-sub lang-en lang-hidden">Delivered freelance assignments and projects led at ONAS, from most recent to oldest.</p>
     </div>
 
     <!-- PROJECT GRID -->
     <div class="project-grid">
 
         <!-- ========== PROJET 5 : CARTOGRAPHIE DES RÉSEAUX (CAROLINE DU NORD, USA) ========== -->
-        <div class="project-card">
+        <div class="project-card" id="projet-nc" style="scroll-margin-top:1.5rem;">
             <div class="project-content">
                 <!-- FR -->
                 <div class="lang-fr">
@@ -856,6 +1047,445 @@
         </div>
     </div>
 
+    <!-- ===================== MINI-PROJETS PROFESSIONNELS ===================== -->
+    <div class="group-head" id="mini-projets">
+        <h2 class="group-title"><i class="fas fa-laptop-code"></i> <span class="lang-fr">Mini-projets professionnels</span><span class="lang-en lang-hidden">Professional mini-projects</span></h2>
+        <p class="group-sub lang-fr">Prototypes web SIG fonctionnels, réalisés en quelques jours pour répondre concrètement au besoin d'un client lors de la préparation d'une proposition (Upwork). Chaque démo est en ligne et son code est public. Sauf mention contraire, les données sont fictives ou issues de sources publiques.</p>
+        <p class="group-sub lang-en lang-hidden">Working web GIS prototypes, built in a few days to answer a client's actual need while preparing a proposal (Upwork). Each demo is online and its code is public. Unless stated otherwise, the data is fictitious or comes from public sources.</p>
+    </div>
+
+    <div class="mini-grid">
+
+        <!-- ===== MINI 1 : ZA SUPPLIER FINDER ===== -->
+        <div class="mini-card">
+            <img class="mini-thumb" src="images/mini/za-supplier-finder.jpg" alt="Breakdown Supplier Finder – South Africa" loading="lazy">
+            <div class="mini-body">
+                <div class="lang-fr">
+                    <div class="mini-title">🚚 Recherche du dépanneur le plus proche – Afrique du Sud</div>
+                    <div class="mini-meta"><span><i class="fas fa-calendar-alt"></i> Novembre 2026</span><span><i class="fas fa-map-marker-alt"></i> Afrique du Sud</span></div>
+                    <div class="mini-need"><strong>Besoin :</strong> un opérateur de flotte reçoit des appels de chauffeurs en panne et doit trouver, en quelques secondes, les fournisseurs (pneus, dépannage) les plus proches par la route.</div>
+                    <ul class="resp-list">
+                        <li><i class="fas fa-map-pin"></i> <span>Position de la panne saisie par adresse, coordonnées, lien Google Maps, texte de localisation WhatsApp ou clic sur la carte.</span></li>
+                        <li><i class="fas fa-route"></i> <span>Présélection des 10 fournisseurs les plus proches à vol d'oiseau, puis matrice de temps de trajet routier pour retenir les 3 plus rapides.</span></li>
+                        <li><i class="fas fa-clock"></i> <span>Filtre « ouvert maintenant » à l'heure sud-africaine ; anciens et nouveaux noms de villes reconnus (Port Elizabeth / Gqeberha…).</span></li>
+                    </ul>
+                    <div class="tech-badge"><span class="tech-item">Leaflet</span><span class="tech-item">OSRM</span><span class="tech-item">Nominatim</span><span class="tech-item">JavaScript</span><span class="tech-item">GitHub Pages</span></div>
+                    <div class="project-links">
+                        <a class="link-btn primary" href="https://anis00.github.io/za-supplier-finder/" target="_blank" rel="noopener"><i class="fas fa-play-circle"></i> Démo en ligne</a>
+                        <a class="link-btn" href="https://github.com/anis00/za-supplier-finder" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
+                    </div>
+                </div>
+                <div class="lang-en lang-hidden">
+                    <div class="mini-title">🚚 Breakdown Supplier Finder – South Africa</div>
+                    <div class="mini-meta"><span><i class="fas fa-calendar-alt"></i> November 2026</span><span><i class="fas fa-map-marker-alt"></i> South Africa</span></div>
+                    <div class="mini-need"><strong>Need:</strong> a fleet controller takes calls from broken-down drivers and must find, within seconds, the closest suppliers (tyres, roadside help) by road.</div>
+                    <ul class="resp-list">
+                        <li><i class="fas fa-map-pin"></i> <span>Breakdown location set by address, coordinates, Google Maps link, WhatsApp location text or a click on the map.</span></li>
+                        <li><i class="fas fa-route"></i> <span>Shortlist of the 10 nearest suppliers in a straight line, then a road travel-time matrix to keep the 3 fastest.</span></li>
+                        <li><i class="fas fa-clock"></i> <span>"Open now" filter on South African time; old and new town names recognised (Port Elizabeth / Gqeberha…).</span></li>
+                    </ul>
+                    <div class="tech-badge"><span class="tech-item">Leaflet</span><span class="tech-item">OSRM</span><span class="tech-item">Nominatim</span><span class="tech-item">JavaScript</span><span class="tech-item">GitHub Pages</span></div>
+                    <div class="project-links">
+                        <a class="link-btn primary" href="https://anis00.github.io/za-supplier-finder/" target="_blank" rel="noopener"><i class="fas fa-play-circle"></i> Live demo</a>
+                        <a class="link-btn" href="https://github.com/anis00/za-supplier-finder" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== MINI 2 : BILLBOARD INVENTORY MAP ===== -->
+        <div class="mini-card">
+            <img class="mini-thumb" src="images/mini/billboard-inventory.jpg" alt="Billboard inventory map – Colorado" loading="lazy">
+            <div class="mini-body">
+                <div class="lang-fr">
+                    <div class="mini-title">🪧 Carte d'inventaire de panneaux publicitaires – Colorado, USA</div>
+                    <div class="mini-meta"><span><i class="fas fa-calendar-alt"></i> Novembre 2026</span><span><i class="fas fa-map-marker-alt"></i> Front Range, Colorado</span></div>
+                    <div class="mini-need"><strong>Besoin :</strong> une régie d'affichage veut présenter son parc de panneaux sur une carte interactive et transformer les visites en demandes de devis.</div>
+                    <ul class="resp-list">
+                        <li><i class="fas fa-search"></i> <span>Recherche par numéro de panneau, route ou ville, avec suggestions ; filtres par marché, type de support et format.</span></li>
+                        <li><i class="fas fa-layer-group"></i> <span>Regroupement des panneaux (clusters) et fiche détaillée de chaque panneau, adaptée au mobile.</span></li>
+                        <li><i class="fas fa-file-invoice"></i> <span>Formulaire de demande de devis et fiche technique imprimable ; structure prévue pour être alimentée par un Google Sheet ou un CSV.</span></li>
+                    </ul>
+                    <div class="tech-badge"><span class="tech-item">MapLibre GL JS</span><span class="tech-item">GeoJSON</span><span class="tech-item">JavaScript</span><span class="tech-item">CSS responsive</span></div>
+                    <div class="project-links">
+                        <a class="link-btn primary" href="https://anis00.github.io/billboard-inventory-map/" target="_blank" rel="noopener"><i class="fas fa-play-circle"></i> Démo en ligne</a>
+                        <a class="link-btn" href="https://github.com/anis00/billboard-inventory-map" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
+                    </div>
+                </div>
+                <div class="lang-en lang-hidden">
+                    <div class="mini-title">🪧 Billboard Inventory Map – Colorado, USA</div>
+                    <div class="mini-meta"><span><i class="fas fa-calendar-alt"></i> November 2026</span><span><i class="fas fa-map-marker-alt"></i> Front Range, Colorado</span></div>
+                    <div class="mini-need"><strong>Need:</strong> an outdoor advertising company wants to show its panels on an interactive map and turn visits into quote requests.</div>
+                    <ul class="resp-list">
+                        <li><i class="fas fa-search"></i> <span>Search by panel number, road or city, with suggestions; filters by market, media style and panel size.</span></li>
+                        <li><i class="fas fa-layer-group"></i> <span>Panel clustering and a detailed sheet for each panel, designed for mobile.</span></li>
+                        <li><i class="fas fa-file-invoice"></i> <span>Quote request form and printable spec sheet; built to be fed by a Google Sheet or CSV.</span></li>
+                    </ul>
+                    <div class="tech-badge"><span class="tech-item">MapLibre GL JS</span><span class="tech-item">GeoJSON</span><span class="tech-item">JavaScript</span><span class="tech-item">Responsive CSS</span></div>
+                    <div class="project-links">
+                        <a class="link-btn primary" href="https://anis00.github.io/billboard-inventory-map/" target="_blank" rel="noopener"><i class="fas fa-play-circle"></i> Live demo</a>
+                        <a class="link-btn" href="https://github.com/anis00/billboard-inventory-map" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== MINI 3 : NC UTILITY MAP (renvoi vers la fiche détaillée) ===== -->
+        <div class="mini-card">
+            <img class="mini-thumb" src="images/projet5/cap1.png" alt="Utility map – Clyde, North Carolina" loading="lazy">
+            <div class="mini-body">
+                <div class="lang-fr">
+                    <div class="mini-title">🗺️ Carte des réseaux – Old Fort & Clyde, Caroline du Nord</div>
+                    <div class="mini-meta"><span><i class="fas fa-calendar-alt"></i> Octobre 2026</span><span class="badge-delivered">★★★★★ Mission livrée</span></div>
+                    <div class="mini-need"><strong>Besoin :</strong> une association de logement prépare une demande de subvention fédérale et doit documenter les réseaux d'eau, d'assainissement, d'électricité et de haut débit de deux communes.</div>
+                    <ul class="resp-list">
+                        <li><i class="fas fa-globe-americas"></i> <span>Deux cartes web avec recherche d'adresse : parcelle, conduites les plus proches, fournisseur d'électricité et offre haut débit.</span></li>
+                        <li><i class="fas fa-clipboard-check"></i> <span>Chaque objet sourcé et daté ; note sur les lacunes des données publiques.</span></li>
+                    </ul>
+                    <div class="tech-badge"><span class="tech-item">QGIS</span><span class="tech-item">PyQGIS</span><span class="tech-item">Leaflet</span><span class="tech-item">GeoPackage</span></div>
+                    <div class="project-links">
+                        <a class="link-btn primary" href="#projet-nc"><i class="fas fa-arrow-up"></i> Fiche détaillée</a>
+                        <a class="link-btn" href="https://anis00.github.io/nc-utility-map/clyde/" target="_blank" rel="noopener"><i class="fas fa-play-circle"></i> Clyde</a>
+                        <a class="link-btn" href="https://anis00.github.io/nc-utility-map/oldfort/" target="_blank" rel="noopener"><i class="fas fa-play-circle"></i> Old Fort</a>
+                        <a class="link-btn" href="https://github.com/anis00/nc-utility-map" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
+                    </div>
+                </div>
+                <div class="lang-en lang-hidden">
+                    <div class="mini-title">🗺️ Utility Map – Old Fort & Clyde, North Carolina</div>
+                    <div class="mini-meta"><span><i class="fas fa-calendar-alt"></i> October 2026</span><span class="badge-delivered">★★★★★ Delivered</span></div>
+                    <div class="mini-need"><strong>Need:</strong> a housing nonprofit preparing a federal grant application had to document the water, sewer, electric and broadband utilities of two towns.</div>
+                    <ul class="resp-list">
+                        <li><i class="fas fa-globe-americas"></i> <span>Two web maps with address search: parcel, nearest mains, electric provider and broadband service.</span></li>
+                        <li><i class="fas fa-clipboard-check"></i> <span>Every feature sourced and dated; note on public data gaps.</span></li>
+                    </ul>
+                    <div class="tech-badge"><span class="tech-item">QGIS</span><span class="tech-item">PyQGIS</span><span class="tech-item">Leaflet</span><span class="tech-item">GeoPackage</span></div>
+                    <div class="project-links">
+                        <a class="link-btn primary" href="#projet-nc"><i class="fas fa-arrow-up"></i> Full case study</a>
+                        <a class="link-btn" href="https://anis00.github.io/nc-utility-map/clyde/" target="_blank" rel="noopener"><i class="fas fa-play-circle"></i> Clyde</a>
+                        <a class="link-btn" href="https://anis00.github.io/nc-utility-map/oldfort/" target="_blank" rel="noopener"><i class="fas fa-play-circle"></i> Old Fort</a>
+                        <a class="link-btn" href="https://github.com/anis00/nc-utility-map" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== MINI 4 : VOTING DISTRICT DEMO ===== -->
+        <div class="mini-card">
+            <img class="mini-thumb" src="images/mini/voting-district.jpg" alt="Voting districts – Vanderburgh County, Indiana" loading="lazy">
+            <div class="mini-body">
+                <div class="lang-fr">
+                    <div class="mini-title">🗳️ Recherche de circonscriptions électorales – Indiana, USA</div>
+                    <div class="mini-meta"><span><i class="fas fa-calendar-alt"></i> Septembre 2026</span><span><i class="fas fa-map-marker-alt"></i> Comté de Vanderburgh (Evansville)</span></div>
+                    <div class="mini-need"><strong>Besoin :</strong> permettre aux électeurs de saisir leur adresse et de connaître leur bureau de vote et les circonscriptions figurant sur leur bulletin, sur un site WordPress.</div>
+                    <ul class="resp-list">
+                        <li><i class="fas fa-search-location"></i> <span>Géocodage de l'adresse (Esri, repli OpenStreetMap) puis test point-dans-polygone sur les 139 bureaux de vote du comté.</span></li>
+                        <li><i class="fas fa-palette"></i> <span>Carte colorée au choix par circonscription : Chambre et Sénat de l'Indiana, commission et conseil du comté, township.</span></li>
+                        <li><i class="fas fa-exclamation-triangle"></i> <span>Alerte si l'adresse est à moins de 20 m d'une limite, et signalement des bureaux redécoupés.</span></li>
+                    </ul>
+                    <div class="tech-badge"><span class="tech-item">Leaflet</span><span class="tech-item">Turf.js</span><span class="tech-item">Esri Geocoder</span><span class="tech-item">GeoJSON</span></div>
+                    <div class="project-links">
+                        <a class="link-btn primary" href="https://anis00.github.io/voting-district-demo/" target="_blank" rel="noopener"><i class="fas fa-play-circle"></i> Démo en ligne</a>
+                        <a class="link-btn" href="https://github.com/anis00/voting-district-demo" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
+                    </div>
+                </div>
+                <div class="lang-en lang-hidden">
+                    <div class="mini-title">🗳️ Voting District Lookup – Indiana, USA</div>
+                    <div class="mini-meta"><span><i class="fas fa-calendar-alt"></i> September 2026</span><span><i class="fas fa-map-marker-alt"></i> Vanderburgh County (Evansville)</span></div>
+                    <div class="mini-need"><strong>Need:</strong> let voters enter their address and see their precinct and the districts on their ballot, on a WordPress site.</div>
+                    <ul class="resp-list">
+                        <li><i class="fas fa-search-location"></i> <span>Address geocoding (Esri, OpenStreetMap fallback), then a point-in-polygon test against the county's 139 precincts.</span></li>
+                        <li><i class="fas fa-palette"></i> <span>Map coloured on demand by Indiana House and Senate, County Commission, County Council or township.</span></li>
+                        <li><i class="fas fa-exclamation-triangle"></i> <span>Warning when an address lies within 20 m of a boundary, and notice for redrawn precincts.</span></li>
+                    </ul>
+                    <div class="tech-badge"><span class="tech-item">Leaflet</span><span class="tech-item">Turf.js</span><span class="tech-item">Esri Geocoder</span><span class="tech-item">GeoJSON</span></div>
+                    <div class="project-links">
+                        <a class="link-btn primary" href="https://anis00.github.io/voting-district-demo/" target="_blank" rel="noopener"><i class="fas fa-play-circle"></i> Live demo</a>
+                        <a class="link-btn" href="https://github.com/anis00/voting-district-demo" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== MINI 5 : BILLBOARD MAP DEMO ===== -->
+        <div class="mini-card">
+            <img class="mini-thumb" src="images/mini/billboard-map.jpg" alt="Billboard availability map – Alberta" loading="lazy">
+            <div class="mini-body">
+                <div class="lang-fr">
+                    <div class="mini-title">📍 Carte de disponibilité de panneaux publicitaires – Alberta, Canada</div>
+                    <div class="mini-meta"><span><i class="fas fa-calendar-alt"></i> Septembre 2026</span><span><i class="fas fa-map-marker-alt"></i> Calgary, Red Deer, Edmonton</span></div>
+                    <div class="mini-need"><strong>Besoin :</strong> une carte pour un site de génération de leads : le visiteur voit la photo, le prix et la disponibilité de chaque panneau, puis contacte l'équipe commerciale.</div>
+                    <ul class="resp-list">
+                        <li><i class="fas fa-mouse-pointer"></i> <span>Fiche au survol (ou au toucher sur mobile) et bouton « Ask about this board » vers l'e-mail ou le formulaire commercial.</span></li>
+                        <li><i class="fas fa-plug"></i> <span>Connexion Airtable via une fonction Netlify : jeton secret côté serveur et cache CDN d'une heure pour rester dans le quota gratuit.</span></li>
+                        <li><i class="fas fa-exchange-alt"></i> <span>MapLibre par défaut, bascule vers Mapbox par simple ajout d'un jeton ; documentation complète pour le client.</span></li>
+                    </ul>
+                    <div class="tech-badge"><span class="tech-item">MapLibre / Mapbox GL JS</span><span class="tech-item">Airtable API</span><span class="tech-item">Netlify Functions</span><span class="tech-item">JavaScript</span></div>
+                    <div class="project-links">
+                        <a class="link-btn primary" href="https://anis00.github.io/billboard-map-demo/" target="_blank" rel="noopener"><i class="fas fa-play-circle"></i> Démo en ligne</a>
+                        <a class="link-btn" href="https://github.com/anis00/billboard-map-demo" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
+                    </div>
+                </div>
+                <div class="lang-en lang-hidden">
+                    <div class="mini-title">📍 Billboard Availability Map – Alberta, Canada</div>
+                    <div class="mini-meta"><span><i class="fas fa-calendar-alt"></i> September 2026</span><span><i class="fas fa-map-marker-alt"></i> Calgary, Red Deer, Edmonton</span></div>
+                    <div class="mini-need"><strong>Need:</strong> a map for a lead-generation website: visitors see each board's photo, price and availability, then contact the sales team.</div>
+                    <ul class="resp-list">
+                        <li><i class="fas fa-mouse-pointer"></i> <span>Card on hover (or tap on mobile) and an "Ask about this board" button to the sales email or form.</span></li>
+                        <li><i class="fas fa-plug"></i> <span>Airtable connection through a Netlify function: server-side secret token and a one-hour CDN cache to stay within the free quota.</span></li>
+                        <li><i class="fas fa-exchange-alt"></i> <span>MapLibre by default, switch to Mapbox by adding a token; full documentation for the client.</span></li>
+                    </ul>
+                    <div class="tech-badge"><span class="tech-item">MapLibre / Mapbox GL JS</span><span class="tech-item">Airtable API</span><span class="tech-item">Netlify Functions</span><span class="tech-item">JavaScript</span></div>
+                    <div class="project-links">
+                        <a class="link-btn primary" href="https://anis00.github.io/billboard-map-demo/" target="_blank" rel="noopener"><i class="fas fa-play-circle"></i> Live demo</a>
+                        <a class="link-btn" href="https://github.com/anis00/billboard-map-demo" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== PROJETS PERSONNELS ===================== -->
+    <div class="group-head" id="projets-perso">
+        <h2 class="group-title"><i class="fas fa-lightbulb"></i> <span class="lang-fr">Projets personnels</span><span class="lang-en lang-hidden">Personal projects</span></h2>
+        <p class="group-sub lang-fr">Projets menés de bout en bout sur mon temps libre, où la géomatique rencontre l'astronomie et la géodésie : calcul scientifique, cartographie et publication web.</p>
+        <p class="group-sub lang-en lang-hidden">End-to-end projects built in my own time, where geomatics meets astronomy and geodesy: scientific computation, mapping and web publishing.</p>
+    </div>
+
+    <div class="project-grid">
+
+        <!-- ========== PERSO 1 : ECLIPSE TUNISIE 2027 ========== -->
+        <div class="project-card">
+            <div class="project-content">
+                <!-- FR -->
+                <div class="lang-fr">
+                    <div class="project-header">
+                        <span class="project-title">🌑 Éclipse Tunisie 2027 – Portail scientifique et cartographique</span>
+                        <div class="project-meta"><span><i class="fas fa-calendar-alt"></i> Octobre 2026</span></div>
+                    </div>
+                    <div class="role-org"><i class="fas fa-user-astronaut"></i> Projet personnel · Conception, calculs et développement</div>
+
+                    <div class="section-title">Objectif</div>
+                    <div class="objective">Créer un site de référence trilingue (français, anglais, arabe) sur l'éclipse totale de Soleil du lundi 2 août 2027, visible en Tunisie : carte de la bande de totalité, horaires locaux précis pour n'importe quel lieu et guide d'observation en sécurité.</div>
+
+                    <div class="section-title">Fonctionnalités et Actions Clés</div>
+                    <ul class="resp-list">
+                        <li><i class="fas fa-calculator"></i> <strong>Moteur astronomique :</strong> Calcul des circonstances locales (contacts C1 à C4, durée de la totalité, magnitude, obscuration, hauteur et azimut du Soleil) à partir des éléments besséliens de la NASA, validé contre la table officielle de la NASA et une bibliothèque indépendante.</li>
+                        <li><i class="fas fa-map-marked-alt"></i> <strong>Carte interactive :</strong> Bande de totalité avec limites, ligne centrale, isolignes de durée et de magnitude, gouvernorats, villes et destinations ; calcul au clic, par ville, par coordonnées ou par géolocalisation.</li>
+                        <li><i class="fas fa-database"></i> <strong>Données géographiques documentées :</strong> Géométries générées par scripts, limites geoBoundaries (OSM), villes GeoNames, climat ERA5 via Open-Meteo ; système de coordonnées, sources et licences documentés.</li>
+                        <li><i class="fas fa-language"></i> <strong>Site multilingue :</strong> Environ 80 pages statiques en trois langues avec mise en page de droite à gauche pour l'arabe, simulation de l'éclipse, guide de sécurité, 12 destinations, FAQ et actualités.</li>
+                        <li><i class="fas fa-vial"></i> <strong>Qualité et déploiement :</strong> 82 tests unitaires et de validation scientifique, 114 tests de bout en bout et d'accessibilité, intégration continue et déploiement automatique sur GitHub Pages ; référencement (sitemap, hreflang, données structurées).</li>
+                    </ul>
+
+                    <div class="section-title">Technologies Utilisées</div>
+                    <div class="tech-badge">
+                        <span class="tech-item">Astro</span><span class="tech-item">TypeScript</span><span class="tech-item">MapLibre GL JS</span><span class="tech-item">OpenFreeMap</span>
+                        <span class="tech-item">GeoJSON</span><span class="tech-item">Vitest</span><span class="tech-item">Playwright / axe</span><span class="tech-item">GitHub Actions</span>
+                    </div>
+
+                    <div class="section-title">Résultat</div>
+                    <div class="impact">Un portail complet en ligne, à coût d'hébergement quasi nul, dont chaque horaire affiché repose sur un calcul validé et des données sourcées. Le projet montre la chaîne complète : modélisation scientifique, production de données géographiques, cartographie web et mise en production.</div>
+                    <div class="project-links">
+                        <a class="link-btn primary" href="https://anis00.github.io/eclipse-tunisia-2027/" target="_blank" rel="noopener"><i class="fas fa-play-circle"></i> Site en ligne</a>
+                        <a class="link-btn" href="https://github.com/anis00/eclipse-tunisia-2027" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code source</a>
+                    </div>
+                </div>
+                <!-- EN -->
+                <div class="lang-en lang-hidden">
+                    <div class="project-header">
+                        <span class="project-title">🌑 Eclipse in Tunisia 2027 – Scientific and Mapping Portal</span>
+                        <div class="project-meta"><span><i class="fas fa-calendar-alt"></i> October 2026</span></div>
+                    </div>
+                    <div class="role-org"><i class="fas fa-user-astronaut"></i> Personal project · Design, computation and development</div>
+
+                    <div class="section-title">Objective</div>
+                    <div class="objective">To build a trilingual reference website (English, French, Arabic) on the total solar eclipse of Monday 2 August 2027, visible from Tunisia: a map of the path of totality, accurate local times for any place and a safe observation guide.</div>
+
+                    <div class="section-title">Key Features & Actions</div>
+                    <ul class="resp-list">
+                        <li><i class="fas fa-calculator"></i> <strong>Astronomical Engine:</strong> Computes local circumstances (contacts C1 to C4, duration of totality, magnitude, obscuration, Sun altitude and azimuth) from NASA's Besselian elements, validated against NASA's official path table and an independent library.</li>
+                        <li><i class="fas fa-map-marked-alt"></i> <strong>Interactive Map:</strong> Path of totality with limits, central line, duration and magnitude isolines, governorates, towns and destinations; results by map click, town, coordinates or geolocation.</li>
+                        <li><i class="fas fa-database"></i> <strong>Documented Geodata:</strong> Script-generated geometries, geoBoundaries (OSM) limits, GeoNames towns, ERA5 climate via Open-Meteo; CRS, sources and licences documented.</li>
+                        <li><i class="fas fa-language"></i> <strong>Multilingual Site:</strong> About 80 static pages in three languages with right-to-left layout for Arabic, eclipse simulation, safety guide, 12 destinations, FAQ and news.</li>
+                        <li><i class="fas fa-vial"></i> <strong>Quality & Deployment:</strong> 82 unit and scientific validation tests, 114 end-to-end and accessibility tests, continuous integration and automatic deployment to GitHub Pages; SEO (sitemap, hreflang, structured data).</li>
+                    </ul>
+
+                    <div class="section-title">Technologies Used</div>
+                    <div class="tech-badge">
+                        <span class="tech-item">Astro</span><span class="tech-item">TypeScript</span><span class="tech-item">MapLibre GL JS</span><span class="tech-item">OpenFreeMap</span>
+                        <span class="tech-item">GeoJSON</span><span class="tech-item">Vitest</span><span class="tech-item">Playwright / axe</span><span class="tech-item">GitHub Actions</span>
+                    </div>
+
+                    <div class="section-title">Outcome</div>
+                    <div class="impact">A complete live portal with near-zero hosting cost, where every time shown rests on a validated computation and sourced data. The project covers the whole chain: scientific modelling, geodata production, web mapping and deployment.</div>
+                    <div class="project-links">
+                        <a class="link-btn primary" href="https://anis00.github.io/eclipse-tunisia-2027/" target="_blank" rel="noopener"><i class="fas fa-play-circle"></i> Live site</a>
+                        <a class="link-btn" href="https://github.com/anis00/eclipse-tunisia-2027" target="_blank" rel="noopener"><i class="fab fa-github"></i> Source code</a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-section">
+                <div class="carousel-title"><i class="fas fa-camera-retro"></i> <span class="lang-fr">Visuels du portail</span><span class="lang-en lang-hidden">Portal visuals</span></div>
+                <div class="scrolling-wrapper">
+                    <img class="carousel-img lang-fr" src="images/eclipse/og-fr.jpg" alt="Éclipse totale de Soleil – Tunisie, 2 août 2027" loading="lazy">
+                    <img class="carousel-img lang-en lang-hidden" src="images/eclipse/og-en.jpg" alt="Total solar eclipse – Tunisia, 2 August 2027" loading="lazy">
+                    <img class="carousel-img" src="images/eclipse/map.jpg" alt="Bande de totalité sur la Tunisie / Path of totality over Tunisia" loading="lazy">
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== PERSO 2 : QIBLA DIRECTION FINDER ========== -->
+        <div class="project-card">
+            <div class="project-content">
+                <!-- FR -->
+                <div class="lang-fr">
+                    <div class="project-header">
+                        <span class="project-title">🧭 Qibla Direction Finder – Orientation sur image satellite</span>
+                        <div class="project-meta"><span><i class="fas fa-calendar-alt"></i> Juillet 2026</span></div>
+                    </div>
+                    <div class="role-org"><i class="fas fa-user-cog"></i> Projet personnel · Développeur web SIG</div>
+
+                    <div class="section-title">Objectif</div>
+                    <div class="objective">Trouver l'orientation exacte de la Qibla (La Mecque), sans boussole, par rapport à un repère visible sur une image satellite : une rue, une façade, un mur. L'application indique de combien de degrés et de combien de mètres dévier.</div>
+
+                    <div class="section-title">Fonctionnalités et Actions Clés</div>
+                    <ul class="resp-list">
+                        <li><i class="fas fa-globe"></i> <strong>Calcul géodésique :</strong> Direction de la Qibla tracée en ligne géodésique (orthodromie), azimut calculé par la formule sphérique, distance jusqu'à La Mecque.</li>
+                        <li><i class="fas fa-ruler-combined"></i> <strong>Mesure d'angle par rapport à un repère :</strong> Ligne de référence que l'utilisateur fait pivoter avec deux poignées pour l'aligner sur un élément de l'image ; schéma d'angle mis à jour en temps réel (déviez à gauche ou à droite, de combien de degrés).</li>
+                        <li><i class="fas fa-shoe-prints"></i> <strong>Traduction concrète :</strong> Projection sur l'axe pour une distance parcourue donnée (par exemple : sur 100 m le long de la rue, déviez de 95 m vers la gauche).</li>
+                        <li><i class="fas fa-map"></i> <strong>Carte :</strong> Géolocalisation automatique, fond satellite Esri par défaut avec fonds alternatifs, géocodage inversé (pays, ville) via Nominatim.</li>
+                    </ul>
+
+                    <div class="section-title">Technologies Utilisées</div>
+                    <div class="tech-badge">
+                        <span class="tech-item">Leaflet</span><span class="tech-item">Leaflet.Geodesic</span><span class="tech-item">Esri World Imagery</span>
+                        <span class="tech-item">Nominatim</span><span class="tech-item">JavaScript</span><span class="tech-item">GitHub Pages</span>
+                    </div>
+
+                    <div class="section-title">Résultat</div>
+                    <div class="impact">Une page web unique, sans installation, utilisable sur téléphone, qui transforme un calcul de géodésie en une consigne simple et vérifiable sur le terrain. Une documentation technique décrit l'architecture et chaque calcul (azimut, angle, déviation).</div>
+                    <div class="project-links">
+                        <a class="link-btn primary" href="https://anis00.github.io/qibla-direction-finder/" target="_blank" rel="noopener"><i class="fas fa-play-circle"></i> Démo en ligne</a>
+                        <a class="link-btn" href="https://github.com/anis00/qibla-direction-finder" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code source</a>
+                    </div>
+                </div>
+                <!-- EN -->
+                <div class="lang-en lang-hidden">
+                    <div class="project-header">
+                        <span class="project-title">🧭 Qibla Direction Finder – Orientation on Satellite Imagery</span>
+                        <div class="project-meta"><span><i class="fas fa-calendar-alt"></i> July 2026</span></div>
+                    </div>
+                    <div class="role-org"><i class="fas fa-user-cog"></i> Personal project · Web GIS developer</div>
+
+                    <div class="section-title">Objective</div>
+                    <div class="objective">To find the exact direction of the Qibla (Mecca) without a compass, relative to a landmark visible on satellite imagery: a street, a façade, a wall. The app tells you by how many degrees and how many metres to deviate.</div>
+
+                    <div class="section-title">Key Features & Actions</div>
+                    <ul class="resp-list">
+                        <li><i class="fas fa-globe"></i> <strong>Geodesic Computation:</strong> Qibla direction drawn as a geodesic (great-circle) line, bearing computed with the spherical formula, distance to Mecca.</li>
+                        <li><i class="fas fa-ruler-combined"></i> <strong>Angle Relative to a Landmark:</strong> A reference line the user rotates with two handles to align it with a feature on the image; real-time angle diagram (turn left or right, by how many degrees).</li>
+                        <li><i class="fas fa-shoe-prints"></i> <strong>Practical Guidance:</strong> Projection onto the axis for a given walked distance (e.g. over 100 m along the street, deviate 95 m to the left).</li>
+                        <li><i class="fas fa-map"></i> <strong>Map:</strong> Automatic geolocation, Esri satellite basemap by default with alternatives, reverse geocoding (country, town) via Nominatim.</li>
+                    </ul>
+
+                    <div class="section-title">Technologies Used</div>
+                    <div class="tech-badge">
+                        <span class="tech-item">Leaflet</span><span class="tech-item">Leaflet.Geodesic</span><span class="tech-item">Esri World Imagery</span>
+                        <span class="tech-item">Nominatim</span><span class="tech-item">JavaScript</span><span class="tech-item">GitHub Pages</span>
+                    </div>
+
+                    <div class="section-title">Outcome</div>
+                    <div class="impact">A single web page, with nothing to install and usable on a phone, that turns a geodesy calculation into a simple instruction you can check on the ground. Technical documentation covers the architecture and every calculation (bearing, angle, deviation).</div>
+                    <div class="project-links">
+                        <a class="link-btn primary" href="https://anis00.github.io/qibla-direction-finder/" target="_blank" rel="noopener"><i class="fas fa-play-circle"></i> Live demo</a>
+                        <a class="link-btn" href="https://github.com/anis00/qibla-direction-finder" target="_blank" rel="noopener"><i class="fab fa-github"></i> Source code</a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-section">
+                <div class="carousel-title"><i class="fas fa-camera-retro"></i> <span class="lang-fr">Capture de l'application</span><span class="lang-en lang-hidden">App screenshot</span></div>
+                <div class="scrolling-wrapper">
+                    <img class="carousel-img" src="images/qibla/cap1.jpg" alt="Qibla Direction Finder – Tunisie" loading="lazy">
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== PERSO 3 : MAWAQUIT ========== -->
+        <div class="project-card">
+            <div class="project-content">
+                <!-- FR -->
+                <div class="lang-fr">
+                    <div class="project-header">
+                        <span class="project-title">🕌 Mawaquit – Heures de prière et courbes isochrones</span>
+                        <div class="project-meta"><span><i class="fas fa-calendar-alt"></i> Janvier – Février 2026</span></div>
+                    </div>
+                    <div class="role-org"><i class="fas fa-user-cog"></i> Projet personnel · Développeur Python / SIG</div>
+
+                    <div class="section-title">Objectif</div>
+                    <div class="objective">Calculer les heures de prière pour n'importe quel point du globe et visualiser, sur une carte administrative, comment chaque heure varie géographiquement grâce à des courbes isochrones (zones où la prière tombe à la même minute).</div>
+
+                    <div class="section-title">Fonctionnalités et Actions Clés</div>
+                    <ul class="resp-list">
+                        <li><i class="fas fa-sun"></i> <strong>Calcul astronomique :</strong> Six horaires (Fajr, lever du soleil, Dhuhr, Asr, Maghrib, Isha) selon sept méthodes de calcul reconnues (MWL, ISNA, Égypte, La Mecque, Karachi, Téhéran, Jafari), pour la date choisie.</li>
+                        <li><i class="fas fa-wave-square"></i> <strong>Courbes isochrones :</strong> Une courbe par minute, calculée analytiquement avec le fuseau horaire exact, découpée aux frontières du pays (Shapely) et étiquetée en hh:mm ; méthode décrite dans une note de calcul mathématique.</li>
+                        <li><i class="fas fa-globe-africa"></i> <strong>Cartographie :</strong> Plus de 40 pays sur trois niveaux administratifs (GADM), villes Natural Earth, navigation complète et export des isochrones en GeoPackage, Shapefile ou GeoJSON pour QGIS.</li>
+                        <li><i class="fas fa-desktop"></i> <strong>Deux interfaces :</strong> Application de bureau (Tkinter, Matplotlib, GeoPandas) et version web (Leaflet, Turf.js) avec calcul des isochrones dans un Web Worker.</li>
+                    </ul>
+
+                    <div class="section-title">Technologies Utilisées</div>
+                    <div class="tech-badge">
+                        <span class="tech-item">Python</span><span class="tech-item">GeoPandas</span><span class="tech-item">Shapely</span><span class="tech-item">Matplotlib</span>
+                        <span class="tech-item">Tkinter</span><span class="tech-item">Leaflet</span><span class="tech-item">Turf.js</span><span class="tech-item">GADM</span>
+                    </div>
+
+                    <div class="section-title">Résultat</div>
+                    <div class="impact">Un outil qui rend visible un phénomène habituellement présenté sous forme de tableaux : la progression des horaires de prière à travers un pays. Il met en œuvre la modélisation de grandeurs continues sur le territoire, le découpage géométrique et l'export vers les formats SIG standards.</div>
+                    <div class="project-links">
+                        <a class="link-btn primary" href="https://github.com/anis00/mawaquit" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code source et documentation</a>
+                    </div>
+                </div>
+                <!-- EN -->
+                <div class="lang-en lang-hidden">
+                    <div class="project-header">
+                        <span class="project-title">🕌 Mawaquit – Prayer Times and Isochrone Curves</span>
+                        <div class="project-meta"><span><i class="fas fa-calendar-alt"></i> January – February 2026</span></div>
+                    </div>
+                    <div class="role-org"><i class="fas fa-user-cog"></i> Personal project · Python / GIS developer</div>
+
+                    <div class="section-title">Objective</div>
+                    <div class="objective">To compute prayer times for any point on the globe and show, on an administrative map, how each time varies across space using isochrone curves (areas where the prayer falls at the same minute).</div>
+
+                    <div class="section-title">Key Features & Actions</div>
+                    <ul class="resp-list">
+                        <li><i class="fas fa-sun"></i> <strong>Astronomical Computation:</strong> Six times (Fajr, sunrise, Dhuhr, Asr, Maghrib, Isha) with seven recognised calculation methods (MWL, ISNA, Egypt, Makkah, Karachi, Tehran, Jafari) for any chosen date.</li>
+                        <li><i class="fas fa-wave-square"></i> <strong>Isochrone Curves:</strong> One curve per minute, computed analytically with the exact time zone, clipped to the country's borders (Shapely) and labelled in hh:mm; method described in a mathematical calculation note.</li>
+                        <li><i class="fas fa-globe-africa"></i> <strong>Mapping:</strong> 40+ countries on three administrative levels (GADM), Natural Earth towns, full navigation and isochrone export to GeoPackage, Shapefile or GeoJSON for QGIS.</li>
+                        <li><i class="fas fa-desktop"></i> <strong>Two Interfaces:</strong> Desktop application (Tkinter, Matplotlib, GeoPandas) and web version (Leaflet, Turf.js) computing isochrones in a Web Worker.</li>
+                    </ul>
+
+                    <div class="section-title">Technologies Used</div>
+                    <div class="tech-badge">
+                        <span class="tech-item">Python</span><span class="tech-item">GeoPandas</span><span class="tech-item">Shapely</span><span class="tech-item">Matplotlib</span>
+                        <span class="tech-item">Tkinter</span><span class="tech-item">Leaflet</span><span class="tech-item">Turf.js</span><span class="tech-item">GADM</span>
+                    </div>
+
+                    <div class="section-title">Outcome</div>
+                    <div class="impact">A tool that makes visible something usually shown as tables: how prayer times move across a country. It applies modelling of continuous values over a territory, geometric clipping and export to standard GIS formats.</div>
+                    <div class="project-links">
+                        <a class="link-btn primary" href="https://github.com/anis00/mawaquit" target="_blank" rel="noopener"><i class="fab fa-github"></i> Source code and documentation</a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-section">
+                <div class="carousel-title"><i class="fas fa-camera-retro"></i> <span class="lang-fr">Captures de l'application</span><span class="lang-en lang-hidden">App screenshots</span></div>
+                <div class="scrolling-wrapper">
+                    <img class="carousel-img" src="images/mawaquit/cap1.jpg" alt="Mawaquit – Égypte, isochrones de Asr" loading="lazy">
+                    <img class="carousel-img" src="images/mawaquit/cap2.jpg" alt="Mawaquit – interface" loading="lazy">
+                    <img class="carousel-img" src="images/mawaquit/cap3.jpg" alt="Mawaquit – Turquie, isochrones de Dhuhr" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- CONCLUSION FR/EN -->
     <div class="intro-text" style="margin-top: 2rem; background: #e0eff9;">
         <div class="lang-fr">
@@ -911,7 +1541,7 @@
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     
-    document.querySelectorAll('.carousel-img, .img-placeholder').forEach(el => {
+    document.querySelectorAll('.carousel-img, .img-placeholder, .mini-thumb').forEach(el => {
         el.addEventListener('click', function(e) {
             e.stopPropagation();
             let imgUrl = null;
