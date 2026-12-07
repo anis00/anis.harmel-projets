@@ -26,10 +26,10 @@ const COMPASS = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', '
 /** @param {number} deg meteorological direction (wind coming FROM) */
 export const compass = (deg) => COMPASS[Math.round((((deg % 360) + 360) % 360) / 22.5) % 16];
 
-const clockFmt = new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-const zoneFmt = new Intl.DateTimeFormat(undefined, { timeZoneName: 'short' });
-const shortFmt = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
-const dayFmt = new Intl.DateTimeFormat(undefined, { weekday: 'short', hour: 'numeric' });
+const clockFmt = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+const zoneFmt = new Intl.DateTimeFormat('en-US', { timeZoneName: 'short' });
+const shortFmt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit' });
+const dayFmt = new Intl.DateTimeFormat('en-US', { weekday: 'short', hour: 'numeric' });
 
 /** @param {number} t epoch ms */
 export const clock = (t) => clockFmt.format(t);

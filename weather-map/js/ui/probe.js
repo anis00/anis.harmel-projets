@@ -133,7 +133,7 @@ export class Probe {
       const d = new Date(t);
       if (d.getHours() === 0 && i > 0) {
         grid += `<line x1="${x(i)}" x2="${x(i)}" y1="${top}" y2="${H - bottom}"/>`;
-        labels += `<text x="${x(i) + 3}" y="${H - 5}" fill="#8ea0b8" font-size="9.5" font-family="JetBrains Mono, monospace">${d.toLocaleDateString(undefined, { weekday: 'short' })}</text>`;
+        labels += `<text x="${x(i) + 3}" y="${H - 5}" fill="#8ea0b8" font-size="9.5" font-family="JetBrains Mono, monospace">${d.toLocaleDateString('en-US', { weekday: 'short' })}</text>`;
       }
     });
     const unitT = fmt.units.current === 'imperial' ? '°F' : '°C';

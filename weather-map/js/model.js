@@ -22,7 +22,7 @@ import { MODEL_GRID } from './config.js';
  * @property {number} fetchedAt
  */
 
-const CACHE_KEY = 'wx-demo:gfs-grid:v2';
+const CACHE_KEY = 'wx-demo:gfs-grid:v3';
 
 /** @returns {Promise<ModelGrid>} */
 export async function loadModelGrid() {

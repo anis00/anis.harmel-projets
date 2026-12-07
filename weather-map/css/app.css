@@ -103,7 +103,7 @@ button { cursor: pointer; }
 .legend .bar { height: 7px; border-radius: 4px; }
 .legend .ticks { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 3px; font-family: var(--mono); }
 .legend-radar .bar { background: linear-gradient(90deg, #04e9e7, #019ff4 10%, #0300f4 20%, #02fd02 30%, #01c501 37%, #008e00 44%, #fdf802 52%, #e5bc00 59%, #fd9500 66%, #fd0000 74%, #d40000 80%, #bc0000 86%, #f800fd 93%, #9854c6); }
-.legend-sat .bar { background: linear-gradient(90deg, #1f2937, #6b7280 45%, #e5e7eb 80%, #ffffff); }
+.legend-sat .bar { background: linear-gradient(90deg, #1f2937, #6b7280 30%, #e5e7eb 55%, #1d4ed8 64%, #22c55e 74%, #facc15 83%, #ef4444 92%, #f5f5f5); }
 .legend-wind .bar { background: linear-gradient(90deg, rgba(255,255,255,.25), rgba(255,255,255,.6) 40%, #fde68a 75%, #fb923c); }
 
 /* ---------- Point probe ---------- */

@@ -36,7 +36,7 @@ export const SATELLITE = {
 
 /** Regular lat/lon grid requested from the GFS model (grid-point centers). */
 export const MODEL_GRID = {
-  lon0: -129, lon1: -63, lat0: 21, lat1: 51, step: 2,
+  lon0: -128, lon1: -64, lat0: 21, lat1: 55, step: 2, // 33 × 18 = 594 points
   pastHours: 2,
   forecastHours: 48,
   cacheMinutes: 60,
