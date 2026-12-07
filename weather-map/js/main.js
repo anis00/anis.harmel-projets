@@ -371,4 +371,4 @@ function toast(msg) {
 }
 
 // Expose for debugging in the console.
-Object.assign(window, { wxDemo: { map, timeline, get grid() { return grid; } } });
+Object.assign(window, { wxDemo: { map, timeline, probe, get grid() { return grid; }, get wind() { return wind; }, get field() { return field; } } });
